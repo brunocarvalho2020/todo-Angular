@@ -1,60 +1,22 @@
-<div class="flex items-center justify-center min-h-[400px] bg-gradient-to-br from-gray-900 to-black p-6 rounded-xl">
-
-    <div
-        class="relative w-full max-w-md p-8 bg-gray-800/50 backdrop-blur-xl border border-gray-700/50 rounded-3xl shadow-2xl overflow-hidden group">
-
-        <div
-            class="absolute -top-10 -right-10 w-32 h-32 bg-orange-500/20 rounded-full blur-3xl group-hover:bg-orange-500/30 transition-all duration-700">
+<div class="relative w-full min-h-[150px] border-2 border-dashed border-red-500 bg-gray-900/50 mt-4 rounded-lg overflow-hidden">
+    
+    @if (precosAcumulados.length === 0) {
+        <div class="absolute inset-0 flex items-center justify-center text-red-500 font-mono text-xs">
+            AGUARDANDO DADOS...
         </div>
+    }
 
-        <div class="flex items-center justify-between mb-8">
-            <div class="flex items-center gap-3">
-                <div class="p-3 bg-orange-500/10 rounded-2xl border border-orange-500/20">
-                    <svg class="w-8 h-8 text-orange-500" fill="currentColor" viewBox="0 0 24 24">
-                        <path
-                            d="M23.638 14.904c-1.602 6.43-8.113 10.34-14.542 8.736C2.67 22.05-1.244 15.525.362 9.105 1.962 2.67 8.475-1.24 14.9.358c6.43 1.605 10.342 8.115 8.738 14.548v-.002zm-4.184-5.656c.6-4.04-2.43-4.73-6.576-5.832l1.348-5.405-3.286-.818-1.31 5.253c-.863-.215-1.758-.418-2.636-.62l1.314-5.263-3.29-.82-1.344 5.39c-.714-.176-1.42-.34-2.115-.506l.002.016-4.54 1.132.85 3.41s2.367-.573 2.346-.54c1.248-.313 1.84.438 2.062 1.258l2.067 8.297c.123.31.2.75.053 1.206-.183.593-.935.736-2.35.39l.024.067-2.39 6.02 4.51 1.125c.783.21 1.554.408 2.31.6l-1.353 5.43 3.29.82 1.345-5.4c.895.237 1.77.46 2.623.657l-1.314 5.418 3.29.82 1.35-5.424c5.61.06 9.84-2.208 10.46-8.625.498-4.008-2.45-6.176-5.185-6.702 1.85-.426 3.246-1.625 3.6-4.305z" />
-                    </svg>
-                </div>
-                <div>
-                    <h2 class="text-white text-xl font-bold tracking-tight">Bitcoin</h2>
-                    <span class="text-gray-400 text-sm font-medium">{{ btcInformacoes?.symbol || 'BTC' }}</span>
-                </div>
-            </div>
+    <apx-chart
+        [series]="chartOptions.series"
+        [chart]="chartOptions.chart"
+        [stroke]="chartOptions.stroke"
+        [fill]="chartOptions.fill"
+        [tooltip]="chartOptions.tooltip"
+        [xaxis]="chartOptions.xaxis"
+        [yaxis]="chartOptions.yaxis"
+        [grid]="chartOptions.grid"
+        [colors]="chartOptions.colors"
+        [markers]="chartOptions.markers" 
+    ></apx-chart>
 
-            <button (click)="bitcoinPrice()"
-                class="group/btn relative flex items-center justify-center w-10 h-10 bg-gray-700/50 rounded-full hover:bg-orange-500 hover:text-white transition-all duration-300 border border-gray-600 hover:border-orange-400">
-                <svg xmlns="http://www.w3.org/2000/svg"
-                    class="w-5 h-5 text-gray-300 group-hover/btn:text-white transition-transform group-hover/btn:rotate-180 duration-500"
-                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                </svg>
-            </button>
-        </div>
-
-        <div class="mt-2">
-            <p class="text-gray-400 text-xs font-semibold uppercase tracking-wider mb-1">Preço Atual</p>
-            <div class="flex items-baseline gap-2">
-                <span
-                    class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400 tracking-tight">
-                    {{ btcInformacoes?.price | currency:'USD':'symbol':'1.2-2' }}
-                </span>
-            </div>
-        </div>
-
-        <div class="mt-8 pt-6 border-t border-gray-700/50 flex items-center justify-between text-sm">
-            <div
-                class="flex items-center gap-2 text-green-400 bg-green-400/10 px-3 py-1 rounded-full border border-green-400/20">
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-                </svg>
-                <span class="font-medium">Live Market</span>
-            </div>
-            <span class="text-gray-500 text-xs font-mono">
-                Atualizado: {{ dataAtual | date:'HH:mm:ss' }}
-            </span>
-        </div>
-
-    </div>
 </div>

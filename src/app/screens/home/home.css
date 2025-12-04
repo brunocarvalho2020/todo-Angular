@@ -1,0 +1,29 @@
+/* Isso seleciona o marcador do ApexCharts */
+.apexcharts-marker {
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 0 5px rgba(249, 115, 22, 0.8));
+    /* Brilho Laranja */
+    animation: pulseMarker 1.5s infinite;
+}
+
+@keyframes pulseMarker {
+    0% {
+        r: 6;
+        /* Raio inicial */
+        stroke-width: 3;
+        opacity: 1;
+    }
+
+    50% {
+        r: 9;
+        /* Raio aumenta (explode) */
+        stroke-width: 0;
+        opacity: 0.5;
+    }
+
+    100% {
+        r: 6;
+        stroke-width: 3;
+        opacity: 1;
+    }
+}
