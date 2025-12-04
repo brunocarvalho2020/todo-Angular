@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
 @Component({
@@ -9,6 +9,9 @@ import { BehaviorSubject } from 'rxjs';
 })
 export class Counter {
   contador = new BehaviorSubject<number>(0);
+
+  //Próximo passo: usar signal do Angular
+  contador_signal = signal(0);
 
   get contadorValue() {
     return this.contador.value;

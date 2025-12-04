@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
+import { BitcoinService } from '../../services/bitcoin';
 
 @Component({
   selector: 'app-todos',
